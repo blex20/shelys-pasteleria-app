@@ -1,0 +1,45 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function estaAutenticado() {
+      return request.auth != null;
+    }
+
+    function rolDe(uid) {
+      return get(/databases/$(database)/documents/usuarios/$(uid)).data.rol;
+    }
+
+    function esAdmin() {
+      return estaAutenticado()
+        && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid))
+        && rolDe(request.auth.uid) == 'admin';
+    }
+
+    function esAprobado() {
+      return estaAutenticado()
+        && exists(/databases/$(database)/documents/usuarios/$(request.auth.uid))
+        && rolDe(request.auth.uid) in ['admin', 'empleado'];
+    }
+
+    match /usuarios/{uid} {
+      // Cualquier usuario autenticado puede leer (necesario para el chequeo de
+      // "primer admin" al registrarse y para la lista de usuarios en Ajustes).
+      allow read: if estaAutenticado();
+      // Un usuario solo puede crear su propio documento al registrarse.
+      allow create: if estaAutenticado() && request.auth.uid == uid;
+      // Solo un admin puede modificar roles.
+      allow update: if esAdmin();
+      allow delete: if false;
+    }
+
+    match /pedidos/{id} {
+      allow read, write: if esAprobado();
+    }
+
+    match /ventas_vitrina/{id} {
+      allow read, write: if esAprobado();
+    }
+  }
+}

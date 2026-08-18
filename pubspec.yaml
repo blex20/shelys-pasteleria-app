@@ -1,0 +1,68 @@
+name: shelys_pasteleria_app
+description: "App de gestión de pedidos para Shely's Pastelería."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+# The following defines the version and build number for your application.
+# A version number is three numbers separated by dots, like 1.2.43
+# followed by an optional build number separated by a +.
+# Both the version and the builder number may be overridden in flutter
+# build by specifying --build-name and --build-number, respectively.
+# In Android, build-name is used as versionName while build-number used as versionCode.
+# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
+# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
+# Read more about iOS versioning at
+# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
+# In Windows, build-name is used as the major, minor, and patch parts
+# of the product and file versions while build-number is used as the build suffix.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  image_picker: ^1.0.7
+  intl: ^0.20.2
+  path_provider: ^2.1.5
+  pdf: ^3.12.0
+  printing: ^5.14.3
+  share_plus: ^13.1.0
+  shared_preferences: ^2.5.5
+
+  flutter_local_notifications: ^21.0.0
+  flutter_timezone: ^3.0.0
+  timezone: ^0.11.0
+  fl_chart: ^0.69.0
+  http: ^1.2.0           # Para enviar la imagen a internet
+  url_launcher: ^6.2.6   # Para abrir WhatsApp
+
+  firebase_core: ^3.15.2
+  firebase_auth: ^5.3.1
+  cloud_firestore: ^5.4.4
+
+  connectivity_plus: ^6.0.0
+  hive: ^2.2.3
+  hive_flutter: ^1.1.0
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/logo_foreground.png
+    - assets/logo.png
+flutter_icons:
+  android: true
+  ios: true
+  image_path: "assets/logo_foreground.png"
+  adaptive_icon_background: "#F5C842"
+  adaptive_icon_foreground: "assets/logo_foreground.png"
+  min_sdk_android: 21
